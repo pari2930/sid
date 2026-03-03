@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Sidra 🤍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  height:100vh;
+  background:#ffffff;
+  color:#111;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  overflow:hidden;
+}
+
+/* Floating hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  color:#ff6b9e;
+  animation:floatUp 8s linear infinite;
+  opacity:0.6;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(0) scale(0.6); opacity:0;}
+  50%{opacity:0.8;}
+  100%{transform:translateY(-110vh) scale(1.4); opacity:0;}
+}
+
+/* Apple-style luxury card */
+.card{
+  background:rgba(255,255,255,0.8);
+  backdrop-filter: blur(20px);
+  padding:45px;
+  border-radius:28px;
+  width:90%;
+  max-width:420px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.08);
+  animation:fadeIn 1.5s ease;
+  position:relative;
+  z-index:2;
+}
+
+.name{
+  font-family:'Dancing Script',cursive;
+  font-size:3rem;
+  margin-bottom:10px;
+  color:#ff4d6d;
+}
+
+.question{
+  font-size:1.2rem;
+  margin:25px 0;
+  font-weight:500;
+}
+
+button{
+  padding:12px 28px;
+  border-radius:30px;
+  border:none;
+  font-size:15px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+#yes{
+  background:#111;
+  color:white;
+}
+
+#yes:hover{
+  transform:scale(1.08);
+}
+
+#no{
+  background:transparent;
+  border:1px solid #111;
+  color:#111;
+  position:fixed;
+}
+
+.buttons{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+}
+
+.countdown{
+  font-size:1rem;
+  opacity:0.6;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="card" class="card">
+  <div class="name">Sidra 🤍</div>
+  <p class="countdown">Something special is coming in <span id="timer">5</span>...</p>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const music = document.getElementById("bgMusic");
+
+// Start music after first tap (mobile rule)
+document.body.addEventListener("click", ()=>{
+  music.play();
+}, {once:true});
+
+// Floating hearts
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="❤";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(Math.random()*20+15)+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),8000);
+}
+setInterval(createHeart,500);
+
+// Countdown
+let time=5;
+const timer=document.getElementById("timer");
+const card=document.getElementById("card");
+
+const interval=setInterval(()=>{
+  time--;
+  timer.textContent=time;
+  if(time<=0){
+    clearInterval(interval);
+    showProposal();
+  }
+},1000);
+
+function showProposal(){
+  card.innerHTML=`
+    <div class="name">Sidra 🤍</div>
+    <div class="question">Will you be my Babu? 💖</div>
+    <div class="buttons">
+      <button id="yes">Yes 😍</button>
+      <button id="no">No 😜</button>
+    </div>
+  `;
+
+  const noBtn=document.getElementById("no");
+  const yesBtn=document.getElementById("yes");
+
+  noBtn.style.left = "60%";
+  noBtn.style.top = "60%";
+
+  function moveNo(){
+    const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+    const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+  }
+
+  noBtn.addEventListener("mouseover",moveNo);
+  noBtn.addEventListener("touchstart",moveNo);
+
+  yesBtn.addEventListener("click",()=>{
+    document.body.innerHTML=`
+      <div style="display:flex;flex-direction:column;justify-content:center;align-items:center;height:100vh;background:#ffffff;color:#111;text-align:center;padding:20px;">
+        <h1 style="font-family:'Dancing Script',cursive;font-size:3rem;margin-bottom:20px;color:#ff4d6d;">Yaaay Sidra! 🤍</h1>
+        <p style="margin-bottom:20px;font-size:1.2rem;">I knew you would say yes 😌💖</p>
+        <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" width="260">
+      </div>
+    `;
+  });
+}
+</script>
+
+</body>
+</html>
